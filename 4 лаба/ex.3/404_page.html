@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Страница не найдена (404)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff;
+      background: #0a1a7a url("img/404-bg.svg") center / cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .box {
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      background: rgba(10, 26, 122, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 40px 32px;
+    }
+    .code { font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: 4px; }
+    h1 { font-size: 28px; margin: 12px 0; }
+    p { line-height: 1.5; margin-bottom: 16px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 24px 0; }
+    .buttons a {
+      color: #0a1a7a;
+      background: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 24px;
+    }
+    .buttons a:hover { background: #cfd8ff; }
+    .info {
+      text-align: left;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+      font-size: 15px;
+    }
+    .info h2 { font-size: 16px; margin-bottom: 6px; }
+    .info a { color: #cfd8ff; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="code">404</div>
+    <h1>Упс! Такой страницы не существует</h1>
+    <p>Вы попали на несуществующую страницу: возможно, ссылка устарела или адрес введён с ошибкой.
+       Вернитесь на главную страницу или воспользуйтесь одним из разделов ниже.</p>
+
+    <nav class="buttons">
+      <a href="index.html">На главную</a>
+      <a href="javascript:history.back()">Назад</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <section class="info">
+      <div id="schedule">
+        <h2>Студентам</h2>
+        <p>Расписание занятий, учебные планы и материалы курсов — в личном кабинете студента.</p>
+      </div>
+      <div>
+        <h2>Абитуриентам</h2>
+        <p>Правила приёма, направления подготовки и даты приёмной кампании — на странице приёмной комиссии.</p>
+      </div>
+      <div id="contacts">
+        <h2>Контакты</h2>
+        <p>Поволжский государственный технологический университет<br>
+           г. Йошкар-Ола, пл. имени В.И. Ленина, 3<br>
+           Тел.: +7 (8362) 68-78-19<br>
+           <a href="mail.volgatech.net">mail.volgatech.net</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

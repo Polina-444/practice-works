@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дорожные знаки</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+  <style>
+    .tooltip {
+      position: relative;
+    }
+
+    .tooltip .ui-tooltip {
+      position: absolute;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      padding: 5px;
+      z-index: 1;
+    }
+
+    img.tooltip {
+      width: 80px;
+      height: 80px;
+      margin: 4px 8px;
+    }
+  </style>
+  <script>
+    $(function () {
+      $(document).tooltip({
+        items: "img",
+        content: function () {
+          var $element = $(this);
+          if ($element.is("img")) {
+            return $element.data('hint');
+          }
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <p>
+    <img src="1.jpg" alt="Выезд на набережную" class="tooltip" data-hint="Выезд на набережную">
+    <img src="2.webp" alt="Скользкая дорога" class="tooltip" data-hint="Скользкая дорога">
+    <img src="3.webp" alt="Двустороннее движение" class="tooltip" data-hint="Двустороннее движение">
+    <img src="4.jpg" alt="Дикие животные" class="tooltip" data-hint="Дикие животные">
+    <img src="5.jpg" alt="Боковой ветер" class="tooltip" data-hint="Боковой ветер">
+  </p>
+  <p>
+    <img src="6.jpg" alt="Главная дорога" class="tooltip" data-hint="Главная дорога">
+    <img src="8.webp" alt="Пересечение со второстепенной дорогой" class="tooltip" data-hint="Пересечение со второстепенной дорогой">
+    <img src="88.webp" alt="Движение без остановки запрещено" class="tooltip" data-hint="Движение без остановки запрещено">
+    <img src="9.png" alt="Преимущество встречного движения" class="tooltip" data-hint="Преимущество встречного движения">
+    <img src="10.webp" alt="Преимущество перед встречным движением" class="tooltip" data-hint="Преимущество перед встречным движением">
+  </p>
+  <p>
+    <img src="11.jpg" alt="Ограничение массы (8 т)" class="tooltip" data-hint="Ограничение массы (8 т)">
+    <img src="12.png" alt="Движение с прицепом запрещено" class="tooltip" data-hint="Движение с прицепом запрещено">
+    <img src="13.webp" alt="Движение пешеходов запрещено" class="tooltip" data-hint="Движение пешеходов запрещено">
+    <img src="14.jpg" alt="Ограничение высоты (4,5 м)" class="tooltip" data-hint="Ограничение высоты (4,5 м)">
+    <img src="15.png" alt="Разворот запрещён" class="tooltip" data-hint="Разворот запрещён">
+  </p>
+</body>
+</html>
