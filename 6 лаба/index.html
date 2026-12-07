@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleShop — интернет-магазин одежды</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-hanger" viewBox="0 0 48 40"><path d="M24 12a5 5 0 1 0-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M24 12L4 30a3 3 0 0 0 2 5h36a3 3 0 0 0 2-5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.4-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h10l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="page">
+
+    <header class="site-header">
+      <a class="logo" href="index.html" aria-label="StyleShop — на главную">
+        <svg width="40" height="34"><use href="#i-hanger"/></svg>
+        <span><strong>StyleShop</strong><small>Стиль в твоём ритме</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="#" class="active">Главная</a></li>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#">Новинки</a></li>
+          <li><a href="#">Скидки</a></li>
+          <li><a href="#">О нас</a></li>
+        </ul>
+      </nav>
+      <form class="search" action="#" method="get" role="search">
+        <label for="q" class="visually-hidden">Поиск товаров</label>
+        <input id="q" type="search" name="q" placeholder="Поиск товаров...">
+        <button type="submit" aria-label="Найти"><svg width="18" height="18"><use href="#i-search"/></svg></button>
+      </form>
+      <div class="tools">
+        <a href="#" class="icon-btn" aria-label="Избранное"><svg width="22" height="22"><use href="#i-heart"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="Корзина, 2 товара"><svg width="22" height="22"><use href="#i-cart"/></svg><span class="badge-count">2</span></a>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow">Новинка сезона</p>
+        <h1 id="hero-title">Стиль, который вдохновляет</h1>
+        <p>Современная одежда для ярких людей</p>
+        <a class="btn" href="#catalog">Смотреть коллекцию →</a>
+      </div>
+      <img src="images/hero.svg" alt="Модель в шляпе и солнцезащитных очках">
+    </section>
+
+    <div class="layout" id="catalog">
+
+      <aside class="filters" aria-label="Категории и фильтры">
+        <h2>Категории</h2>
+        <ul class="cats">
+          <li><a href="#" class="active">Женская одежда</a></li>
+          <li><a href="#">Мужская одежда</a></li>
+          <li><a href="#">Обувь</a></li>
+          <li><a href="#">Аксессуары</a></li>
+          <li><a href="#">Сумки</a></li>
+          <li><a href="#">Спорт</a></li>
+          <li><a href="#">Распродажа</a></li>
+        </ul>
+
+        <form action="#" method="get">
+          <h2>Фильтр</h2>
+          <div class="field">
+            <label for="price">Цена, ₽ <output id="price-out">до 15 000</output></label>
+            <input id="price" type="range" name="price" min="1000" max="15000" step="500" value="15000">
+            <div class="range-scale"><span>1 000</span><span>15 000</span></div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Размер</legend>
+            <div class="chips">
+              <input type="radio" id="s-xs" name="size" value="XS"><label for="s-xs">XS</label>
+              <input type="radio" id="s-s" name="size" value="S"><label for="s-s">S</label>
+              <input type="radio" id="s-m" name="size" value="M" checked><label for="s-m">M</label>
+              <input type="radio" id="s-l" name="size" value="L"><label for="s-l">L</label>
+              <input type="radio" id="s-xl" name="size" value="XL"><label for="s-xl">XL</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Цвет</legend>
+            <div class="swatches">
+              <input type="checkbox" id="c-black" name="color" value="black" checked><label for="c-black" class="c-black"><span class="visually-hidden">Чёрный</span></label>
+              <input type="checkbox" id="c-white" name="color" value="white"><label for="c-white" class="c-white"><span class="visually-hidden">Белый</span></label>
+              <input type="checkbox" id="c-pink" name="color" value="pink"><label for="c-pink" class="c-pink"><span class="visually-hidden">Розовый</span></label>
+              <input type="checkbox" id="c-beige" name="color" value="beige"><label for="c-beige" class="c-beige"><span class="visually-hidden">Бежевый</span></label>
+              <input type="checkbox" id="c-blue" name="color" value="blue"><label for="c-blue" class="c-blue"><span class="visually-hidden">Синий</span></label>
+              <input type="checkbox" id="c-green" name="color" value="green"><label for="c-green" class="c-green"><span class="visually-hidden">Зелёный</span></label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn-block" type="submit">Применить фильтры</button>
+          <a class="reset" href="#">Сбросить всё</a>
+        </form>
+      </aside>
+
+      <main>
+        <section aria-labelledby="popular-title">
+          <div class="section-head">
+            <h2 id="popular-title">Популярные товары</h2>
+            <a href="#">Смотреть все →</a>
+          </div>
+
+          <div class="products">
+            <article class="card" data-badge="-30%" data-kind="sale">
+              <div class="card-image">
+                <img src="images/coat.svg" alt="Пальто классическое бежевого цвета">
+                <button class="fav" type="button" aria-label="Добавить в избранное"><svg width="20" height="20"><use href="#i-heart"/></svg></button>
+                <a class="quick" href="#">Быстрый просмотр</a>
+              </div>
+              <div class="card-body">
+                <h3>Пальто классическое</h3>
+                <p class="gender">Женское</p>
+                <p class="price"><strong>6 990 ₽</strong> <del>9 990 ₽</del></p>
+                <p class="rating"><span class="stars" style="--r: 4.8" role="img" aria-label="Рейтинг 4.8 из 5">★★★★★</span> 4.8 (124)</p>
+                <button class="btn btn-block add" type="button"><svg width="16" height="16"><use href="#i-cart"/></svg> В корзину</button>
+              </div>
+            </article>
+            <article class="card" data-badge="-20%" data-kind="sale">
+              <div class="card-image">
+                <img src="images/hoodie.svg" alt="Белое худи оверсайз">
+                <button class="fav" type="button" aria-label="Добавить в избранное"><svg width="20" height="20"><use href="#i-heart"/></svg></button>
+                <a class="quick" href="#">Быстрый просмотр</a>
+              </div>
+              <div class="card-body">
+                <h3>Худи оверсайз</h3>
+                <p class="gender">Унисекс</p>
+                <p class="price"><strong>3 190 ₽</strong> <del>3 990 ₽</del></p>
+                <p class="rating"><span class="stars" style="--r: 4.7" role="img" aria-label="Рейтинг 4.7 из 5">★★★★★</span> 4.7 (98)</p>
+                <button class="btn btn-block add" type="button"><svg width="16" height="16"><use href="#i-cart"/></svg> В корзину</button>
+              </div>
+            </article>
+            <article class="card" data-badge="Новинка" data-kind="new">
+              <div class="card-image">
+                <img src="images/dress.svg" alt="Чёрное вечернее платье">
+                <button class="fav" type="button" aria-label="Добавить в избранное"><svg width="20" height="20"><use href="#i-heart"/></svg></button>
+                <a class="quick" href="#">Быстрый просмотр</a>
+              </div>
+              <div class="card-body">
+                <h3>Платье вечернее</h3>
+                <p class="gender">Женское</p>
+                <p class="price"><strong>4 990 ₽</strong></p>
+                <p class="rating"><span class="stars" style="--r: 4.9" role="img" aria-label="Рейтинг 4.9 из 5">★★★★★</span> 4.9 (76)</p>
+                <button class="btn btn-block add" type="button"><svg width="16" height="16"><use href="#i-cart"/></svg> В корзину</button>
+              </div>
+            </article>
+            <article class="card" data-badge="-15%" data-kind="sale">
+              <div class="card-image">
+                <img src="images/sneakers.svg" alt="Белые классические кеды">
+                <button class="fav" type="button" aria-label="Добавить в избранное"><svg width="20" height="20"><use href="#i-heart"/></svg></button>
+                <a class="quick" href="#">Быстрый просмотр</a>
+              </div>
+              <div class="card-body">
+                <h3>Кеды классические</h3>
+                <p class="gender">Унисекс</p>
+                <p class="price"><strong>4 190 ₽</strong> <del>4 990 ₽</del></p>
+                <p class="rating"><span class="stars" style="--r: 4.6" role="img" aria-label="Рейтинг 4.6 из 5">★★★★★</span> 4.6 (112)</p>
+                <button class="btn btn-block add" type="button"><svg width="16" height="16"><use href="#i-cart"/></svg> В корзину</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="promos" aria-label="Акции">
+          <a class="promo" href="#"><div><h3>Новая коллекция</h3><p>Весна 2026</p><span class="btn-sm">Смотреть →</span></div><img src="images/promo-new.svg" alt=""></a>
+          <a class="promo" href="#"><div><h3>Скидки до 50%</h3><p>На избранные товары</p><span class="btn-sm">К покупкам →</span></div><img src="images/promo-sale.svg" alt=""></a>
+          <a class="promo" href="#"><div><h3>Аксессуары</h3><p>Завершают образ</p><span class="btn-sm">Выбрать →</span></div><img src="images/promo-acc.svg" alt=""></a>
+        </section>
+
+        <ul class="benefits">
+          <li><svg width="26" height="26"><use href="#i-check"/></svg><span><strong>Бесплатная доставка</strong><small>При заказе от 5 000 ₽</small></span></li>
+          <li><svg width="26" height="26"><use href="#i-check"/></svg><span><strong>Гарантия качества</strong><small>Только проверенные бренды</small></span></li>
+          <li><svg width="26" height="26"><use href="#i-check"/></svg><span><strong>Лёгкий возврат</strong><small>В течение 14 дней</small></span></li>
+          <li><svg width="26" height="26"><use href="#i-check"/></svg><span><strong>Поддержка 24/7</strong><small>Всегда на связи</small></span></li>
+        </ul>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <a class="logo" href="index.html"><svg width="40" height="34"><use href="#i-hanger"/></svg><span><strong>StyleShop</strong><small>Стиль в твоём ритме</small></span></a>
+      <nav aria-label="Покупателям">
+        <h2>Покупателям</h2>
+        <ul><li><a href="#">Доставка</a></li><li><a href="#">Оплата</a></li><li><a href="#">Возврат</a></li><li><a href="#">Частые вопросы</a></li></ul>
+      </nav>
+      <nav aria-label="О компании">
+        <h2>О компании</h2>
+        <ul><li><a href="#">О нас</a></li><li><a href="#">Блог</a></li><li><a href="#">Вакансии</a></li><li><a href="#">Контакты</a></li></ul>
+      </nav>
+      <div>
+        <h2>Подпишитесь на новости</h2>
+        <form class="subscribe" action="#" method="post">
+          <label for="mail" class="visually-hidden">Ваш e-mail</label>
+          <input id="mail" type="email" name="email" placeholder="Ваш email" required>
+          <button type="submit">Подписаться</button>
+        </form>
+      </div>
+      <p class="copyright">© 2026 StyleShop. Все права защищены. <span><a href="#">Политика конфиденциальности</a> <a href="#">Пользовательское соглашение</a></span></p>
+    </footer>
+
+  </div>
+</body>
+</html>
