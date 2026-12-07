@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Городская афиша Йошкар-Олы: концерты, театр, выставки и события декабря.">
+  <title>Афиша Йошкар-Олы — декабрь 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 2.5v4M16 2.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <div class="page-shell">
+    <header class="header">
+      <a class="brand" href="#top" aria-label="Афиша Йошкар-Олы — главная"><span class="brand-mark">А</span><span><b>АФИША</b><small>ЙОШКАР-ОЛА</small></span></a>
+      <div class="city-info"><svg><use href="#i-pin"/></svg><div><strong>Йошкар-Ола</strong><small>Марий Эл · декабрь 2026</small></div></div>
+      <form class="search" id="search-form" role="search"><label class="visually-hidden" for="search-input">Поиск мероприятий</label><input id="search-input" type="search" placeholder="Найти событие…"><button type="submit" aria-label="Искать"><svg><use href="#i-search"/></svg></button></form>
+    </header>
+    <nav class="nav" aria-label="Основная навигация"><a class="active" href="#events">Афиша</a><a href="#calendar">Календарь</a><a href="#events" data-category-link="Концерты">Концерты</a><a href="#events" data-category-link="Театр">Театр</a><a href="#events" data-category-link="Выставки">Выставки</a><a href="#events" data-category-link="Семейные">Семейные</a><a href="#about">О проекте</a></nav>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><span class="eyebrow">ГОРОДСКОЙ ГИД · ЗИМА 2026</span><h1 id="hero-title">В декабре<br>город <em>оживает.</em></h1><p>Собрали идеи, куда сходить в Йошкар-Оле — от праздничных концертов до уютных выставок и семейных выходных.</p><a class="hero-link" href="#events">Выбрать событие <svg><use href="#i-arrow"/></svg></a></div><div class="hero-art"><div class="hero-glow"></div><div class="hero-date">01—31<br><small>ДЕКАБРЯ</small></div><div class="hero-cityline">ЙОШКАР-ОЛА</div><div class="hero-note">ЗИМНИЙ<br>ГОРОД ✦</div></div></section>
+      <section class="featured-section" aria-labelledby="featured-title"><div class="section-title"><div><span class="eyebrow">ВЫБОР РЕДАКЦИИ</span><h2 id="featured-title">На этой неделе</h2></div><div class="slider-controls"><button id="slide-prev" aria-label="Предыдущее событие">←</button><button id="slide-next" aria-label="Следующее событие">→</button></div></div><article class="featured" id="featured-card"><figure class="feature-image" id="feature-image"><figcaption class="feature-tag">СОБЫТИЕ НЕДЕЛИ</figcaption><div class="feature-art-text">WINTER<br><i>mood</i></div></figure><div class="feature-content"><p class="meta"><span><svg><use href="#i-calendar"/></svg><time id="feature-date"></time></span><span><svg><use href="#i-clock"/></svg><time id="feature-time"></time></span></p><h3 id="feature-name"></h3><p id="feature-description"></p><p class="place"><svg><use href="#i-pin"/></svg><span id="feature-place"></span></p><a class="button" href="#events">Смотреть афишу <svg><use href="#i-arrow"/></svg></a></div></article><div class="slider-dots" id="slider-dots" aria-label="Выбрать слайд"></div></section>
+      <section id="events" class="events-section"><div class="section-title"><div><span class="eyebrow">ПЛАНИРУЙ ВЫХОДНЫЕ</span><h2>События декабря</h2></div><span class="count-label" id="events-count">Мероприятия</span></div><div class="filter-row"><button class="filter active" data-filter="Все">Все</button><button class="filter" data-filter="Концерты">Концерты</button><button class="filter" data-filter="Театр">Театр</button><button class="filter" data-filter="Выставки">Выставки</button><button class="filter" data-filter="Семейные">Семейные</button><button class="filter" data-filter="Кино">Кино</button></div><div class="event-grid" id="event-grid"></div><p class="empty-state" id="empty-state" hidden>По вашему запросу ничего не найдено. Попробуйте изменить фильтр.</p></section>
+    </main>
+    <aside class="sidebar"><section class="calendar-panel" id="calendar"><div class="section-title compact"><div><span class="eyebrow">ПЛАНЫ НА МЕСЯЦ</span><h2>Календарь</h2></div></div><div class="calendar-head"><button id="month-prev" aria-label="Предыдущий месяц">‹</button><strong id="month-label"></strong><button id="month-next" aria-label="Следующий месяц">›</button></div><div class="calendar-grid" id="calendar-grid"><div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="days" id="calendar-days"></div></div><p class="calendar-hint">Точки отмечают дни с мероприятиями. Нажмите на дату, чтобы посмотреть афишу.</p><button id="clear-date" class="clear-date" hidden>Сбросить выбранную дату ×</button></section>
+      <section class="sidebar-card"><span class="eyebrow">ИДЕЯ ДЛЯ ПРОГУЛКИ</span><h3>Зимняя набережная</h3><p>Огни, праздничные декорации и виды на город — хороший повод выйти прогуляться до или после события.</p><a href="#events">Найти повод выйти <svg><use href="#i-arrow"/></svg></a></section><section class="sidebar-card about-card" id="about"><span class="eyebrow">О ПРОЕКТЕ</span><h3>Город ближе,<br>когда есть планы.</h3><p>Учебная городская афиша — подборка событий и мест Йошкар-Олы в одном удобном формате.</p></section></aside>
+    <footer class="footer"><div class="footer-brand"><span class="brand-mark">А</span><div><b>АФИША ЙОШКАР-ОЛЫ</b><small>События. Впечатления. Люди.</small></div></div><p>Учебный проект · Практическая работа № 5 · HTML5 & CSS3</p><address class="footer-contacts">Редакция афиши: <a href="mailto:afisha@example.com">afisha@example.com</a> · <a href="tel:+78362000000">+7 (8362) 00-00-00</a> · г. Йошкар-Ола, ул. Учебная, д. 1</address><p class="disclaimer">События и расписание в макете демонстрационные, перед посещением уточняйте информацию у организаторов.</p></footer>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
