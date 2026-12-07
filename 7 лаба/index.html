@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookLab — онлайн-книжный магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5 4.5 8 4.5 12 6.500c4-2 7-2 9-1v13c-2-1-5-1-9 1-4-2-7-2-9-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.500v13" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h10l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.500L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" fill="currentColor"/><path d="M6 12v5q6 4 12 0v-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 9 10 4 20 4c0 10-5 16-14 15z" fill="currentColor"/><path d="M5 19c3-5 6-8 10-10" stroke="#fff" stroke-width="1.8" fill="none"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="page">
+
+    <header class="site-header" id="top">
+      <a class="logo" href="index.html" aria-label="BookLab — на главную">
+        <svg width="30" height="30"><use href="#i-book"/></svg><strong>BookLab</strong>
+      </a>
+
+      <nav class="main-nav" id="main-menu" aria-label="Основное меню">
+        <ul>
+          <li><a href="#catalog" class="active">Каталог</a></li>
+          <li><a href="#new">Новинки</a></li>
+          <li><a href="#">Бестселлеры</a></li>
+          <li><a href="#">О нас</a></li>
+        </ul>
+      </nav>
+
+      <form class="search" action="#" method="get" role="search">
+        <label for="q" class="visually-hidden">Поиск книг</label>
+        <svg width="16" height="16"><use href="#i-search"/></svg>
+        <input id="q" type="search" name="q" placeholder="Поиск книг...">
+      </form>
+
+      <div class="tools">
+        <a href="#" class="icon-btn" aria-label="Профиль"><svg width="22" height="22"><use href="#i-user"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="Корзина"><svg width="22" height="22"><use href="#i-cart"/></svg></a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="view-switch" role="group" aria-label="Переключение представления">
+        <button type="button" data-view="desktop" aria-pressed="false">Desktop</button>
+        <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+        <button type="button" data-view="auto" aria-pressed="true">Авто</button>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title">Книги вдохновляют на большее</h1>
+          <p>Откройте для себя новые истории, идеи и возможности</p>
+          <a class="btn" href="#catalog">Перейти в каталог →</a>
+        </div>
+        <div class="hero-image">
+          <img src="images/hero-books.svg" alt="Стопка книг рядом с вазой с растением">
+        </div>
+      </section>
+
+      <section class="block" id="catalog" aria-labelledby="cat-title">
+        <div class="block-head">
+          <h2 id="cat-title">Популярные категории</h2>
+          <a href="#">Смотреть все →</a>
+        </div>
+        <ul class="categories">
+          <li><a class="cat" href="#" aria-current="true"><svg width="40" height="40"><use href="#i-book"/></svg><span>Художественная литература</span></a></li>
+          <li><a class="cat" href="#"><svg width="40" height="40"><use href="#i-brain"/></svg><span>Саморазвитие</span></a></li>
+          <li><a class="cat" href="#"><svg width="40" height="40"><use href="#i-cap"/></svg><span>Учебная литература</span></a></li>
+          <li><a class="cat" href="#"><svg width="40" height="40"><use href="#i-leaf"/></svg><span>Детские книги</span></a></li>
+        </ul>
+      </section>
+
+      <section class="block" id="new" aria-labelledby="new-title">
+        <div class="block-head">
+          <h2 id="new-title">Новинки</h2>
+          <a href="#">Смотреть все →</a>
+        </div>
+        <div class="books">
+          <article class="book">
+            <span class="badge">Хит</span>
+            <img src="images/cover-habits.svg" alt="Обложка книги «Атомные привычки»">
+            <h3>Атомные привычки</h3>
+            <p class="author">Д. Клир</p>
+            <div class="buy"><strong>790 ₽</strong><button type="button" class="cart-btn" aria-label="Добавить в корзину: Атомные привычки"><svg width="18" height="18"><use href="#i-cart"/></svg></button></div>
+          </article>
+          <article class="book">
+            <img src="images/cover-deepwork.svg" alt="Обложка книги «Глубокая работа»">
+            <h3>Глубокая работа</h3>
+            <p class="author">К. Ньюпорт</p>
+            <div class="buy"><strong>690 ₽</strong><button type="button" class="cart-btn" aria-label="Добавить в корзину: Глубокая работа"><svg width="18" height="18"><use href="#i-cart"/></svg></button></div>
+          </article>
+          <article class="book">
+            <img src="images/cover-self.svg" alt="Обложка книги «Искусство быть собой»">
+            <h3>Искусство быть собой</h3>
+            <p class="author">С. Кови</p>
+            <div class="buy"><strong>790 ₽</strong><button type="button" class="cart-btn" aria-label="Добавить в корзину: Искусство быть собой"><svg width="18" height="18"><use href="#i-cart"/></svg></button></div>
+          </article>
+          <article class="book">
+            <span class="badge badge-new">Новинка</span>
+            <img src="images/cover-minimal.svg" alt="Обложка книги «Цифровой минимализм»">
+            <h3>Цифровой минимализм</h3>
+            <p class="author">К. Ньюпорт</p>
+            <div class="buy"><strong>690 ₽</strong><button type="button" class="cart-btn" aria-label="Добавить в корзину: Цифровой минимализм"><svg width="18" height="18"><use href="#i-cart"/></svg></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="promo" aria-label="Акция">
+        <div class="promo-text">
+          <h2>Скидка 20%</h2>
+          <p>на подборку книг для саморазвития</p>
+          <a class="btn" href="#">Подробнее</a>
+        </div>
+        <img src="images/promo.svg" alt="Чашка кофе рядом со стопкой книг">
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="f-brand">
+        <a class="logo" href="index.html"><svg width="26" height="26"><use href="#i-book"/></svg><strong>BookLab</strong></a>
+        <small>Книги. Идеи. Развитие.</small>
+      </div>
+      <nav class="f-links" aria-label="Ссылки в подвале">
+        <a href="#">Каталог</a><a href="#">Доставка</a><a href="#">Оплата</a><a href="#">Контакты</a>
+      </nav>
+      <ul class="social" aria-label="Социальные сети">
+        <li><a href="#" aria-label="ВКонтакте">VK</a></li>
+        <li><a href="#" aria-label="Telegram">TG</a></li>
+        <li><a href="#" aria-label="YouTube">YT</a></li>
+        <li><a href="#" aria-label="Instagram">IG</a></li>
+      </ul>
+      <p class="copyright">© 2026 BookLab. Все права защищены.</p>
+    </footer>
+
+  </div>
+
+  <a class="to-top" href="#top" aria-label="Наверх"><svg width="20" height="20"><use href="#i-top"/></svg></a>
+</body>
+</html>
