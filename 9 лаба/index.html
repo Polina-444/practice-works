@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Планировщик учебного дня: занятия по датам, время, примечания и статистика выполнения.">
+  <title>Планировщик учебного дня</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <h1>Планировщик учебного дня</h1>
+      <p>Планируйте занятия по датам, отмечайте выполненные и следите за прогрессом.</p>
+    </header>
+
+     <section class="date-bar panel" aria-label="Выбор даты">
+      <button type="button" id="prev-day" class="icon-btn" aria-label="Предыдущий день">‹</button>
+      <div class="date-center">
+        <label for="date-input" class="visually-hidden">Дата</label>
+        <input type="date" id="date-input">
+        <p id="date-label" class="date-label" aria-live="polite"></p>
+      </div>
+      <button type="button" id="next-day" class="icon-btn" aria-label="Следующий день">›</button>
+      <button type="button" id="today-btn" class="btn btn-light">Сегодня</button>
+    </section>
+
+    <section class="stats" aria-label="Статистика дня">
+      <div class="stat"><span class="stat-value" id="stat-total">0</span><span class="stat-name">Всего на день</span></div>
+      <div class="stat stat-done"><span class="stat-value" id="stat-done">0</span><span class="stat-name">Выполнено</span></div>
+      <div class="stat stat-left"><span class="stat-value" id="stat-left">0</span><span class="stat-name">Осталось</span></div>
+      <div class="stat stat-progress">
+        <div class="progress-head"><span class="stat-name">Прогресс</span><strong id="stat-percent">0%</strong></div>
+        <div class="progress" role="progressbar" aria-label="Прогресс дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      </div>
+    </section>
+
+    <div class="layout">
+
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Новое занятие</h2>
+        <p class="form-date">Дата: <strong id="form-date"></strong></p>
+        <form id="task-form" novalidate>
+          <div class="field">
+            <label for="title">Название <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="title" maxlength="80" placeholder="Например: Лекция по JavaScript" autocomplete="off">
+            <p class="error" id="title-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="time">Время <span class="req" aria-hidden="true">*</span></label>
+            <input type="time" id="time">
+            <p class="error" id="time-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="note">Примечание</label>
+            <textarea id="note" rows="3" maxlength="200" placeholder="Аудитория, материалы, что подготовить…"></textarea>
+          </div>
+          <p class="warning" id="form-warning" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Добавить занятие</button>
+            <button type="button" class="btn btn-light" id="cancel-btn" hidden>Отмена</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title">Занятия дня</h2>
+          <div class="filters" role="group" aria-label="Фильтр занятий">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter" data-filter="todo" aria-pressed="false">Осталось</button>
+            <button type="button" class="filter" data-filter="done" aria-pressed="false">Выполнено</button>
+          </div>
+        </div>
+        <ul class="task-list" id="task-list"></ul>
+        <p class="empty" id="empty" hidden></p>
+        <div class="list-foot">
+          <span class="muted" id="overall"></span>
+          <button type="button" class="btn btn-light btn-sm" id="clear-done" disabled>Удалить выполненные</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">Практическая работа № 9 · JavaScript и DOM · Вариант 2</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
